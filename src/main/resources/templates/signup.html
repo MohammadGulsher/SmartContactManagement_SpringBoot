@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-8 offset-md-2">
+					<div class="my-card">
+						<h1 class="text-center">Register Here !!</h1>
+						
+						<th:block th:if="${session.succMsg}">
+							<p class="text-center fw-bold text-success">[[${session.succMsg}]]</p>
+						</th:block>
+						
+						<th:block th:text="${@commonRemoveSession.removeSessionMethod()}"></th:block>
+						
+						<form action="/register" method="post">
+						<div class="mb-3">
+						<label>Name</label>
+						<input type="text" class="form-control" placeholder="Enter here Name"
+						name="name"/>
+						</div>
+						
+						<div class="mb-3">
+						<label>Email</label>
+						<input type="text" class="form-control"
+						 placeholder="Enter here Email" name="email"/>
+						</div>
+						
+						<div class="mb-3">
+						<label>Password</label>
+						<input type="password" class="form-control" placeholder="Enter here Password"
+						name="password"/>
+						</div>
+						
+						<div class="mb-3">
+						<textarea rows="5" cols="" class="form-control"
+						 placeholder="Enter something yourself" name="about">
+						</textarea>
+						
+						<div class="text-center mt-2">
+							<button type="submit" class="btn btn-outline-success fw-bold">Submit</button>	
+						</div>
+						</div>
+						</form>	
+					</div>
+					
+					</div>
+				</div>
+			</div>
+	</section>
+</body>
+</html>

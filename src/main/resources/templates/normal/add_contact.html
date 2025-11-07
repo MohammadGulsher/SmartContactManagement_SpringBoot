@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="normal/base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+		<section>
+			<div class="container">
+				<div class="row">
+				<div class="col-md-10 offset-md-1">
+					<div class="card">
+					<div class="card-body">
+						<h1 class="text-center">Add Contact</h1>
+						
+											
+						<th:block th:if="${session.succMsg}">
+							<p class="text-center fw-bold text-success">[[${session.succMsg}]]</p>
+						</th:block>
+						
+						<th:block th:text="${@commonRemoveSession.removeSessionMethod()}"></th:block>
+						
+						<form action="/user/addformProcessing" th:object="${contact}" enctype="multipart/form-data" method="post">
+						
+						<div class="mb-3 fw-bold">
+						<label>Name</label>
+						<input type="text" class="form-control" placeholder="Enter here Second Name"
+						name="secondName"/>
+						</div>
+						
+						<div class="mb-3 fw-bold">
+						<label>Work</label>
+						<input type="text" class="form-control" placeholder="Enter here Work"
+						name="work"/>
+						</div>
+						
+						<div class="mb-3 fw-bold">
+						<label>Email</label>
+						<input type="text" class="form-control" placeholder="Enter here Email"
+						name="email"/>
+						</div>
+						
+						<div class="mb-3 fw-bold">
+						<label>Phone</label>
+						<input type="text" class="form-control" placeholder="Enter here Phone"
+						name="phone"/>
+						</div>
+						
+						<div class="mb-3">
+						<textarea rows="10" cols="5" class="form-control" name="description"></textarea>
+						</div>
+						
+						<div class="mb-3 fw-bold">
+						<label></label>
+						<input type="file" class="form-control" 
+						name="file"/>
+						</div>
+						
+						<div class="mb-3 text-uppercase">
+							<button type="submit" 
+							class="form-control btn btn-outline-success fw-bold">Sumbit</button>
+						</div>
+						
+						</form>
+						
+						</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+</body>
+</html>

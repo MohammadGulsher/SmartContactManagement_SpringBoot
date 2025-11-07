@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="normal/base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+		<section>
+			<div class="container-fluide">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="card">
+						<h1 class="text-center fw-bold">View Contact</h1>
+							<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">S No</th>
+        <th scope="col">Name</th>
+         <th scope="col">Image</th>
+      <th scope="col">Work</th>
+      <th scope="col">Email</th>
+      <th scope="col">Phone</th>
+      <th scope="col">About</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="p,c:${contacts}">
+      <th scope="row">[[${c.count}]]</th>
+      <td>[[${p.secondName}]]</td>
+      <td><img th:src="@{'/img/'+${p.image}}" width="80px" height="80px"></td>
+      <td>[[${p.work}]]</td>
+      <td>[[${p.email}]]</td>
+      <td>[[${p.phone}]]</td>
+      <td>[[${p.description}]]</td>
+      <td>
+     <button class="btn btn-success "> <a class="text-decoration-none fw-bold text-white"
+     href="">Edit</a></button>
+     
+   			<button class="btn btn-danger text-white">
+   			<a class="text-decoration-none fw-bold text-white" 
+   			th:href="@{'/user/contactDelete/'+${p.cId}}">Delete</a></button></td>
+    </tr>
+  </tbody>
+</table>
+						</div>
+					</div>
+				</div>	
+			</div>
+		</section>
+</body>
+</html>
